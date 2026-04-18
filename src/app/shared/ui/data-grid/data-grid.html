@@ -1,0 +1,90 @@
+<div class="data-grid__scroll">
+  <table class="data-grid__table" role="grid">
+    <thead>
+      <tr>
+        @if (selectable()) {
+          <th class="data-grid__select-col" scope="col">
+            <app-checkbox
+              [attr.aria-label]="'Select all'"
+              [checked]="allSelected()"
+              (checkedChange)="toggleAll($event)"
+            />
+          </th>
+        }
+        @for (column of columns(); track column.key) {
+          <th
+            scope="col"
+            [style.width]="column.width ?? null"
+            [style.text-align]="column.align ?? 'start'"
+            [attr.data-sortable]="column.sortable ? '' : null"
+            [attr.aria-sort]="
+              sortDirectionFor(column.key) === 'asc' ? 'ascending'
+              : sortDirectionFor(column.key) === 'desc' ? 'descending'
+              : 'none'
+            "
+          >
+            <button
+              type="button"
+              class="data-grid__header-btn"
+              [disabled]="!column.sortable"
+              (click)="onHeaderClick(column)"
+            >
+              <span>{{ column.header }}</span>
+              @if (column.sortable) {
+                @if (sortDirectionFor(column.key) === 'asc') {
+                  <app-icon name="arrow-up" [size]="12" />
+                } @else if (sortDirectionFor(column.key) === 'desc') {
+                  <app-icon name="arrow-down" [size]="12" />
+                } @else {
+                  <app-icon name="chevron-up-down" [size]="12" />
+                }
+              }
+            </button>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sortedRows(); track row.id) {
+        <tr
+          [attr.data-selected]="isRowSelected(row.id)"
+          (click)="onRowClick(row)"
+        >
+          @if (selectable()) {
+            <td class="data-grid__select-col" (click)="$event.stopPropagation()">
+              <app-checkbox
+                [attr.aria-label]="'Select row'"
+                [checked]="isRowSelected(row.id)"
+                (checkedChange)="toggleRow(row.id, $event)"
+              />
+            </td>
+          }
+          @for (column of columns(); track column.key) {
+            <td
+              [style.width]="column.width ?? null"
+              [style.text-align]="column.align ?? 'start'"
+            >
+              @if (getCellTemplate(column.key); as tpl) {
+                <ng-container
+                  [ngTemplateOutlet]="tpl"
+                  [ngTemplateOutletContext]="{ $implicit: row }"
+                />
+              } @else {
+                {{ getCellValue(row, column) }}
+              }
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td
+            [attr.colspan]="columns().length + (selectable() ? 1 : 0)"
+            class="data-grid__empty"
+          >
+            No rows.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

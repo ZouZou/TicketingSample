@@ -1,6 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
+  effect,
   forwardRef,
   input,
   output,
@@ -17,13 +19,13 @@ import { Icon } from '../icon/icon';
     <input
       type="checkbox"
       [id]="inputId()"
-      [checked]="checked()"
+      [checked]="effectiveChecked()"
       [disabled]="disabled()"
       (change)="onChange($event)"
       (blur)="onBlur()"
     />
     <span class="box" aria-hidden="true">
-      @if (checked()) {
+      @if (effectiveChecked()) {
         <app-icon name="check" [size]="12" />
       }
     </span>
@@ -31,7 +33,7 @@ import { Icon } from '../icon/icon';
   styleUrl: './checkbox.scss',
   host: {
     class: 'app-checkbox',
-    '[attr.data-checked]': 'checked()',
+    '[attr.data-checked]': 'effectiveChecked()',
     '[attr.data-disabled]': 'disabled()',
   },
   providers: [
@@ -46,17 +48,30 @@ import { Icon } from '../icon/icon';
 export class Checkbox implements ControlValueAccessor {
   readonly inputId = input<string | null>(null);
   readonly disabled = input<boolean>(false);
+  readonly checked = input<boolean | null>(null);
 
   readonly checkedChange = output<boolean>();
 
-  protected readonly checked = signal(false);
+  private readonly internal = signal(false);
+
+  protected readonly effectiveChecked = computed(() => {
+    const bound = this.checked();
+    return bound ?? this.internal();
+  });
 
   private onChangeFn: (value: boolean) => void = () => {};
   private onTouchedFn: () => void = () => {};
 
+  constructor() {
+    effect(() => {
+      const bound = this.checked();
+      if (bound != null) this.internal.set(bound);
+    });
+  }
+
   onChange(event: Event): void {
     const value = (event.target as HTMLInputElement).checked;
-    this.checked.set(value);
+    this.internal.set(value);
     this.onChangeFn(value);
     this.checkedChange.emit(value);
   }
@@ -66,7 +81,7 @@ export class Checkbox implements ControlValueAccessor {
   }
 
   writeValue(value: boolean): void {
-    this.checked.set(!!value);
+    this.internal.set(!!value);
   }
 
   registerOnChange(fn: (value: boolean) => void): void {
@@ -77,7 +92,5 @@ export class Checkbox implements ControlValueAccessor {
     this.onTouchedFn = fn;
   }
 
-  setDisabledState(): void {
-    // disabled input is reactive via input signal
-  }
+  setDisabledState(): void {}
 }
