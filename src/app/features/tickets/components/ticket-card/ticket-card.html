@@ -1,0 +1,19 @@
+<div class="ticket-card__row">
+  <div class="ticket-card__meta">
+    <app-icon [name]="channelIcon()" [size]="16" class="ticket-card__channel" />
+    <app-ticket-priority-indicator [priority]="ticket().priority" />
+  </div>
+  <span class="ticket-card__number">{{ ticket().ticketNumber }}</span>
+</div>
+
+<p class="ticket-card__subject">{{ ticket().subject }}</p>
+
+<div class="ticket-card__row">
+  <app-avatar
+    [fallback]="initials()"
+    [alt]="ticket().assignee?.name ?? 'Unassigned'"
+    [size]="24"
+    [src]="ticket().assignee?.avatarUrl ?? null"
+  />
+  <app-ticket-tag [tone]="ticket().health" />
+</div>

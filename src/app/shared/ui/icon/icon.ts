@@ -30,7 +30,16 @@ export type IconName =
   | 'eye-off'
   | 'arrow-right'
   | 'arrow-up'
-  | 'arrow-down';
+  | 'arrow-down'
+  | 'arrow-up-right'
+  | 'arrow-down-right'
+  | 'mail'
+  | 'slack'
+  | 'alert-circle'
+  | 'clock'
+  | 'minus'
+  | 'circle-dashed'
+  | 'brush';
 
 @Component({
   selector: 'app-icon',

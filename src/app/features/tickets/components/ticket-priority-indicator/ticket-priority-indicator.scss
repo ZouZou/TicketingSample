@@ -1,0 +1,11 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:host([data-tone='urgent']) { color: oklch(0.55 0.2 20); }
+:host([data-tone='high'])   { color: oklch(0.6 0.18 50); }
+:host([data-tone='medium']) { color: oklch(0.6 0.15 240); }
+:host([data-tone='low'])    { color: var(--muted-foreground); }
+:host([data-tone='todo'])   { color: var(--muted-foreground); }

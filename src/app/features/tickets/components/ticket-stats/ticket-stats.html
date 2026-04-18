@@ -1,0 +1,18 @@
+<section class="stats" aria-label="Ticket overview">
+  @for (vm of viewModels(); track vm.stat.key) {
+    <article class="stats__card">
+      <header class="stats__header">
+        <app-icon [name]="vm.leadIcon" [size]="14" />
+        <span>{{ vm.stat.label }}</span>
+      </header>
+      <div class="stats__body">
+        <p class="stats__value">{{ vm.stat.value }}</p>
+        <p class="stats__trend" [attr.data-tone]="vm.trendTone">
+          <app-icon [name]="vm.trendIcon" [size]="14" />
+          <span>{{ vm.deltaLabel }}</span>
+          <span class="stats__comparison">{{ vm.stat.comparison }}</span>
+        </p>
+      </div>
+    </article>
+  }
+</section>

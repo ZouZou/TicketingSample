@@ -1,6 +1,8 @@
 <section class="tickets-page">
-  <header>
+  <header class="tickets-page__header">
     <h1>Tickets</h1>
-    <p>Placeholder — full ticket workspace is built in later phases.</p>
+    <p>Track ownership, priorities, SLA, and escalations across your workspace.</p>
   </header>
+
+  <app-ticket-stats [stats]="store.stats()" />
 </section>
