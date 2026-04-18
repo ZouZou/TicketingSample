@@ -1,0 +1,6 @@
+// Styles for dropdown-menu live in src/styles/_overlays.scss because projected
+// items need to be targetable outside component encapsulation.
+
+:host {
+  display: block;
+}
