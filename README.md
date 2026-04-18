@@ -1,59 +1,72 @@
-# GrayUiCsmAngular
+# Gray CSM UI — Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.0.
+An Angular 21 port of [gray-ui-csm](https://github.com/Jason-uxui/gray-ui-csm) — a Customer Success workspace UI originally built with Next.js, React, Tailwind, and shadcn/ui.
 
-## Development server
+This port keeps the same visual design and interaction model but replaces the React stack with Angular idioms: standalone components, signals, the new control flow (`@if` / `@for` / `@switch`), and zoneless change detection. Primitives are built from scratch on top of Angular CDK — no Tailwind, no Angular Material.
 
-To start a local development server, run:
+## Scope
 
-```bash
-ng serve
-```
+Current focus is the **Tickets** workspace:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Stats overview (4 KPI cards with trend deltas)
+- Search + view chips (All / Mine / Unassigned / Past Due / Escalated)
+- Layout toggle between Board and Table
+- Board view with CDK drag-drop between status columns
+- Table view on a reusable, generic data grid with sort + row selection
 
-## Code scaffolding
+Other CSM routes (Inbox, Customers, Accounts, Internal Notes, Knowledge Base, Macros, Automation Rules, Settings) are lazy-loaded stubs.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Stack
 
-```bash
-ng generate component component-name
-```
+- **Angular 21** (standalone components, signals, new control flow, zoneless CD)
+- **Angular CDK** for overlays, menus, dialogs, drag-drop
+- **SCSS** with CSS custom properties as design tokens — `src/styles/_tokens.scss`
+- No Tailwind, no Material
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Getting started
 
 ```bash
-ng build
+npm install
+npm start          # ng serve on http://localhost:4200
+npm run build      # production build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Architecture
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```
+src/
+├─ app/
+│  ├─ core/                  singletons: routes, current user, theme
+│  ├─ shared/ui/             primitives + data grid
+│  │  ├─ button, input, label, badge, card, avatar,
+│  │  ├─ checkbox, switch, separator, skeleton, tabs,
+│  │  ├─ icon (SVG registry), page-stub,
+│  │  ├─ dropdown-menu, tooltip, sheet, collapsible  (CDK-backed)
+│  │  └─ data-grid/          generic grid: ColumnDef, sort, selection, cell templates
+│  ├─ features/tickets/      the live feature
+│  │  ├─ data/               types, seed, helpers
+│  │  ├─ components/         card, tag, priority, stats, board, column,
+│  │  │                      table, search-toolbar, view-filters
+│  │  ├─ tickets.store.ts    signal-backed store + derived state
+│  │  └─ tickets-page.ts
+│  ├─ features/{inbox,...}/  stub routes
+│  └─ layout/                app-shell, app-sidebar, nav-user, sidebar-state.service
+└─ styles/
+   ├─ _tokens.scss           light + dark CSS variables (oklch palette)
+   ├─ _reset.scss
+   ├─ _primitives.scss       global styles for button/input/label directives
+   ├─ _overlays.scss         global styles for CDK-mounted portals
+   └─ _mixins.scss
 ```
 
-## Running end-to-end tests
+## Design tokens
 
-For end-to-end (e2e) testing, run:
+Tokens live in `src/styles/_tokens.scss` as CSS custom properties. Light values are declared on `:root`; dark values under `[data-theme='dark']`. The theme toggle in the header flips `document.documentElement.dataset.theme` and persists to `localStorage`. Components reference tokens (`var(--color-fg)`, `var(--radius-md)`, `var(--space-4)`) — no component hardcodes a hex value.
 
-```bash
-ng e2e
-```
+## Primitive strategy
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Directives for style-only wrappers on native elements (`button[appButton]`, `input[appInput]`, `label[appLabel]`). Components for primitives with internal structure or projected content (`<app-card>`, `<app-badge>`, `<app-checkbox>`, etc.). Overlay primitives (dropdown, tooltip, sheet) build on Angular CDK so keyboard nav, focus management, and positioning are handled correctly.
 
-## Additional Resources
+## Source
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Original React project: [gray-ui-csm](https://github.com/Jason-uxui/gray-ui-csm).

@@ -33,6 +33,18 @@
         <button type="button" class="shell__icon-btn" aria-label="Chat">
           <app-icon name="chat" [size]="16" />
         </button>
+        <button
+          type="button"
+          class="shell__icon-btn"
+          [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+          (click)="theme.toggle()"
+        >
+          @if (theme.theme() === 'dark') {
+            <app-icon name="sun" [size]="16" />
+          } @else {
+            <app-icon name="moon" [size]="16" />
+          }
+        </button>
         <span class="shell__separator" aria-hidden="true"></span>
         <app-nav-user />
       </div>

@@ -8,6 +8,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, startWith } from 'rxjs';
 
 import { getRouteByPath } from '../../core/csm-routes';
+import { ThemeService } from '../../core/theme.service';
 import { Icon } from '../../shared/ui/icon/icon';
 import { AppSidebar } from '../app-sidebar/app-sidebar';
 import { NavUser } from '../nav-user/nav-user';
@@ -23,6 +24,7 @@ import { SidebarStateService } from '../sidebar-state.service';
 export class AppShell {
   private readonly router = inject(Router);
   protected readonly sidebar = inject(SidebarStateService);
+  protected readonly theme = inject(ThemeService);
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
