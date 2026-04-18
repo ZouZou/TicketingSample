@@ -1,0 +1,11 @@
+<div class="board" cdkDropListGroup>
+  @for (column of store.boardColumns; track column.key) {
+    <app-ticket-column
+      [columnKey]="column.key"
+      [title]="column.label"
+      [tickets]="store.ticketsByStatus()[column.key]"
+      [recentlyMovedTicketId]="recentlyMovedId()"
+      (ticketDropped)="onTicketDropped($event, column.key)"
+    />
+  }
+</div>

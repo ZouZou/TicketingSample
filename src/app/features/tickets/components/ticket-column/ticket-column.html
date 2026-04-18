@@ -1,0 +1,35 @@
+<header class="column__header">
+  <div class="column__title">
+    <app-icon [name]="icon()" [size]="16" class="column__title-icon" />
+    <span>{{ title() }}</span>
+    <span class="column__count">{{ tickets().length }}</span>
+  </div>
+  <div class="column__actions">
+    <button type="button" class="column__action" [attr.aria-label]="'Create ticket in ' + title()">
+      <app-icon name="plus" [size]="14" />
+    </button>
+    <button type="button" class="column__action" [attr.aria-label]="'Column options for ' + title()">
+      <app-icon name="more" [size]="14" />
+    </button>
+  </div>
+</header>
+
+<div
+  class="column__list"
+  cdkDropList
+  [id]="'column-' + columnKey()"
+  [cdkDropListData]="tickets()"
+  (cdkDropListDropped)="onDrop($event)"
+>
+  @for (ticket of tickets(); track ticket.id) {
+    <div class="column__item" cdkDrag [cdkDragData]="ticket">
+      <app-ticket-card
+        [ticket]="ticket"
+        [recentlyMoved]="ticket.id === recentlyMovedTicketId()"
+      />
+      <div class="column__drag-placeholder" *cdkDragPlaceholder></div>
+    </div>
+  } @empty {
+    <div class="column__empty">Drop tickets here</div>
+  }
+</div>
