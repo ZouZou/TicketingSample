@@ -1,0 +1,44 @@
+<app-data-grid
+  [rows]="store.filteredTickets()"
+  [columns]="columns"
+  [(selectedIds)]="selectedIds"
+  (rowClick)="onRowClick($event)"
+>
+  <ng-template [appDataGridCell]="'priority'" let-row>
+    <app-ticket-priority-indicator [priority]="row.priority" />
+  </ng-template>
+
+  <ng-template [appDataGridCell]="'ticketNumber'" let-row>
+    <span class="cell-number">{{ row.ticketNumber }}</span>
+  </ng-template>
+
+  <ng-template [appDataGridCell]="'subject'" let-row>
+    <span class="cell-subject">{{ row.subject }}</span>
+  </ng-template>
+
+  <ng-template [appDataGridCell]="'queueStatus'" let-row>
+    <app-badge variant="secondary">{{ row.queueStatus }}</app-badge>
+  </ng-template>
+
+  <ng-template [appDataGridCell]="'channel'" let-row>
+    <span class="cell-channel">
+      <app-icon [name]="channelIconFor(row.channel)" [size]="14" />
+      <span>{{ row.channel }}</span>
+    </span>
+  </ng-template>
+
+  <ng-template [appDataGridCell]="'health'" let-row>
+    <app-ticket-tag [tone]="row.health" />
+  </ng-template>
+
+  <ng-template [appDataGridCell]="'assignee'" let-row>
+    @if (row.assignee) {
+      <span class="cell-assignee">
+        <app-avatar [size]="24" [fallback]="initialsFor(row.assignee.name)" />
+        <span>{{ row.assignee.name }}</span>
+      </span>
+    } @else {
+      <span class="cell-unassigned">Unassigned</span>
+    }
+  </ng-template>
+</app-data-grid>

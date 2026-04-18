@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.cell-number {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-subject {
+  font-weight: var(--weight-medium);
+}
+
+.cell-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-transform: capitalize;
+}
+
+.cell-assignee {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cell-unassigned {
+  color: var(--muted-foreground);
+  font-style: italic;
+}

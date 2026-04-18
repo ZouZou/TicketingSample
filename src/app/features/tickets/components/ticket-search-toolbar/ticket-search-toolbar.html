@@ -1,0 +1,36 @@
+<div class="toolbar__search">
+  <app-icon name="search" [size]="14" class="toolbar__search-icon" />
+  <input
+    appInput
+    type="search"
+    placeholder="Search tickets by subject or number"
+    [value]="store.searchQuery()"
+    (input)="onSearchInput($event)"
+    aria-label="Search tickets"
+  />
+</div>
+
+<div class="toolbar__actions">
+  <div class="toolbar__layout" role="group" aria-label="Layout">
+    <button
+      appButton
+      variant="ghost"
+      size="sm"
+      type="button"
+      [attr.data-active]="store.layout() === 'board'"
+      (click)="setLayout('board')"
+    >
+      Board
+    </button>
+    <button
+      appButton
+      variant="ghost"
+      size="sm"
+      type="button"
+      [attr.data-active]="store.layout() === 'table'"
+      (click)="setLayout('table')"
+    >
+      Table
+    </button>
+  </div>
+</div>

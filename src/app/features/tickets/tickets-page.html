@@ -6,5 +6,12 @@
 
   <app-ticket-stats [stats]="store.stats()" />
 
-  <app-ticket-board />
+  <app-ticket-search-toolbar />
+  <app-ticket-view-filters />
+
+  @if (store.layout() === 'board') {
+    <app-ticket-board />
+  } @else {
+    <app-ticket-table />
+  }
 </section>

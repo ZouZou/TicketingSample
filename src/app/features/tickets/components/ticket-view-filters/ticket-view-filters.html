@@ -1,0 +1,15 @@
+<div class="chips" role="tablist" aria-label="Ticket views">
+  @for (chip of chips; track chip.key) {
+    <button
+      type="button"
+      role="tab"
+      class="chip"
+      [attr.aria-selected]="store.view() === chip.key"
+      [attr.data-active]="store.view() === chip.key"
+      (click)="setView(chip.key)"
+    >
+      <span>{{ chip.label }}</span>
+      <span class="chip__count">{{ countFor(chip.key) }}</span>
+    </button>
+  }
+</div>
