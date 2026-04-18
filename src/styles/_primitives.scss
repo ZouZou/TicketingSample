@@ -1,0 +1,170 @@
+// Global base styles for primitive directives.
+
+.app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+  user-select: none;
+  text-decoration: none;
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.app-btn--sm {
+  height: 32px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.app-btn--md {
+  height: 36px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.app-btn--lg {
+  height: 40px;
+  padding: 0 var(--space-5);
+  font-size: var(--text-base);
+}
+
+.app-btn--icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.app-btn--icon-sm {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.app-btn--default {
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+
+  &:hover {
+    background: var(--accent);
+  }
+}
+
+.app-btn--primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow:
+    0 0 0 0.667px rgb(0 0 0 / 0.2) inset,
+    0 2px 2px 0 rgb(255 255 255 / 0.1) inset,
+    0 2px 2.667px -0.667px rgb(42 42 42 / 0.1),
+    0 0.667px 0.667px 0 rgb(42 42 42 / 0.08);
+
+  &:hover {
+    filter: brightness(0.97);
+  }
+}
+
+.app-btn--outline {
+  background: var(--background);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+
+  &:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}
+
+.app-btn--ghost {
+  background: transparent;
+  color: var(--foreground);
+  border: 1px solid transparent;
+
+  &:hover {
+    background: var(--accent);
+  }
+}
+
+.app-btn--secondary {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  border: 1px solid transparent;
+
+  &:hover {
+    filter: brightness(0.97);
+  }
+}
+
+.app-btn--destructive {
+  background: var(--destructive);
+  color: oklch(0.985 0 0);
+  border: 1px solid transparent;
+
+  &:hover {
+    filter: brightness(0.95);
+  }
+}
+
+.app-input {
+  display: flex;
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--input);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 35%, transparent);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+textarea.app-input {
+  height: auto;
+  min-height: 80px;
+  padding: var(--space-2) var(--space-3);
+  resize: vertical;
+}
+
+.app-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--foreground);
+  user-select: none;
+}

@@ -1,0 +1,47 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+:host([data-disabled='true']) {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--input);
+  background: var(--background);
+  border-radius: var(--radius-sm);
+  color: var(--primary-foreground);
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+:host([data-checked='true']) .box {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+input:focus-visible + .box {
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 35%, transparent);
+}
