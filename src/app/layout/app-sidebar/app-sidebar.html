@@ -1,0 +1,29 @@
+<aside class="sidebar" aria-label="Primary navigation">
+  <div class="sidebar__brand">
+    <span class="sidebar__brand-mark" aria-hidden="true">
+      <app-icon name="command" [size]="16" />
+    </span>
+    <span class="sidebar__brand-text">
+      <span class="sidebar__brand-title">Gray CSM</span>
+      <span class="sidebar__brand-subtitle">Workspace</span>
+    </span>
+  </div>
+
+  <nav class="sidebar__nav">
+    <ul class="sidebar__nav-list" role="list">
+      @for (route of routes; track route.path) {
+        <li>
+          <a
+            class="sidebar__nav-link"
+            [routerLink]="route.path"
+            routerLinkActive="is-active"
+            [title]="route.title"
+          >
+            <app-icon [name]="route.icon" [size]="18" />
+            <span class="sidebar__nav-label">{{ route.title }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</aside>
